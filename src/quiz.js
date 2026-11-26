@@ -28,35 +28,90 @@ export function score(questions, picks) {
   return tied[0];
 }
 
+/** Ước lượng thời gian chơi (~5 giây mỗi câu), làm tròn tới 10 giây. */
+export function playSeconds(content) {
+  return Math.max(10, Math.round((content.questions.length * 5) / 10) * 10);
+}
+
+export const MIN_ANSWERS = 2;
+export const MAX_ANSWERS = 4;
+
 /** Kiểm tra file nội dung tháng, trả về danh sách lỗi (rỗng nếu ổn). */
 export function validateContent(content) {
   const errors = [];
-  if (!content.month) errors.push('Thiếu "month"');
-  if (!Array.isArray(content.phe) || content.phe.length === 0) errors.push('Thiếu danh sách "phe"');
+  if (!/^\d{4}-\d{2}$/.test(content.month ?? '')) errors.push('Tháng phải có dạng 2026-12');
+  if (!Array.isArray(content.phe) || content.phe.length < 2) errors.push('Cần ít nhất 2 phe');
   if (!Array.isArray(content.questions) || content.questions.length === 0) {
-    errors.push('Thiếu danh sách "questions"');
+    errors.push('Cần ít nhất 1 câu hỏi');
     return errors;
   }
 
-  const ids = new Set((content.phe ?? []).map((p) => p.id));
+  const ids = new Set();
   for (const p of content.phe ?? []) {
-    for (const field of ['id', 'name', 'emoji', 'color', 'trait', 'roast']) {
-      if (!p[field]) errors.push(`Phe "${p.id ?? '?'}" thiếu "${field}"`);
+    const label = `Phe "${p.name || p.id || '?'}"`;
+    for (const [field, vn] of [['id', 'mã'], ['name', 'tên'], ['emoji', 'emoji'], ['trait', 'tính cách'], ['roast', 'câu trêu']]) {
+      if (!String(p[field] ?? '').trim()) errors.push(`${label} thiếu ${vn}`);
     }
+    if (!/^#[0-9a-f]{6}$/i.test(p.color ?? '')) errors.push(`${label}: màu phải dạng #RRGGBB`);
+    if (ids.has(p.id)) errors.push(`Mã phe "${p.id}" bị trùng`);
+    ids.add(p.id);
   }
+
+  const reached = new Set();
   content.questions.forEach((q, qi) => {
-    if (!q.text) errors.push(`Câu ${qi + 1} thiếu "text"`);
-    if (!Array.isArray(q.answers) || q.answers.length < 2 || q.answers.length > 3) {
-      errors.push(`Câu ${qi + 1} cần 2 đến 3 đáp án`);
+    if (!String(q.text ?? '').trim()) errors.push(`Câu ${qi + 1} chưa có nội dung`);
+    if (!Array.isArray(q.answers) || q.answers.length < MIN_ANSWERS || q.answers.length > MAX_ANSWERS) {
+      errors.push(`Câu ${qi + 1} cần ${MIN_ANSWERS} đến ${MAX_ANSWERS} đáp án`);
       return;
     }
     q.answers.forEach((a, ai) => {
       const label = `Câu ${qi + 1}, đáp án ${ai + 1}`;
-      if (!a.text) errors.push(`${label} thiếu "text"`);
+      if (!String(a.text ?? '').trim()) errors.push(`${label} chưa có nội dung`);
       const keys = Object.keys(a.points ?? {});
-      if (keys.length === 0) errors.push(`${label} không cộng điểm cho phe nào`);
-      for (const k of keys) if (!ids.has(k)) errors.push(`${label} cộng điểm cho phe lạ "${k}"`);
+      if (keys.length === 0) errors.push(`${label} chưa chọn phe`);
+      for (const k of keys) {
+        if (!ids.has(k)) errors.push(`${label} cộng điểm cho phe không tồn tại "${k}"`);
+        reached.add(k);
+      }
     });
   });
+  for (const p of content.phe ?? []) {
+    if (p.id && !reached.has(p.id)) errors.push(`Phe "${p.name || p.id}" không có đáp án nào dẫn tới, sẽ không bao giờ ra`);
+  }
   return errors;
+}
+
+/**
+ * Đo độ cân bằng: mỗi phe thắng bao nhiêu % nếu người chơi chọn ngẫu nhiên.
+ * Ít tổ hợp thì thử hết (chính xác); nhiều quá thì chơi thử ngẫu nhiên `samples` lượt.
+ */
+export function balance(content, { maxExact = 150_000, samples = 60_000 } = {}) {
+  const { questions, phe } = content;
+  const counts = Object.fromEntries(phe.map((p) => [p.id, 0]));
+  const total = questions.reduce((n, q) => n * q.answers.length, 1);
+  const picks = new Array(questions.length).fill(0);
+  const exact = total <= maxExact;
+  let runs = 0;
+  const tally = () => {
+    const id = score(questions, picks);
+    if (id in counts) counts[id]++;
+    runs++;
+  };
+
+  if (exact) {
+    (function walk(qi) {
+      if (qi === questions.length) return tally();
+      for (let ai = 0; ai < questions[qi].answers.length; ai++) {
+        picks[qi] = ai;
+        walk(qi + 1);
+      }
+    })(0);
+  } else {
+    for (let s = 0; s < samples; s++) {
+      for (let qi = 0; qi < questions.length; qi++) picks[qi] = Math.floor(Math.random() * questions[qi].answers.length);
+      tally();
+    }
+  }
+  const pct = Object.fromEntries(phe.map((p) => [p.id, runs ? (counts[p.id] / runs) * 100 : 0]));
+  return { exact, runs, combos: total, pct, fair: 100 / phe.length };
 }

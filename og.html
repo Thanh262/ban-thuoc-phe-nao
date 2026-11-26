@@ -35,30 +35,35 @@
       ctx.fillText('Bạn thuộc phe nào?', W / 2, 130);
       ctx.fillStyle = '#7A6A5C';
       ctx.font = `600 34px ${FONT}`;
-      ctx.fillText('6 câu · 30 giây · gửi thẻ cho hội bạn', W / 2, 188);
+      const seconds = Math.max(10, Math.round((content.questions.length * 5) / 10) * 10);
+      ctx.fillText(`${content.questions.length} câu · ${seconds} giây · gửi thẻ cho hội bạn`, W / 2, 188);
 
       const box = document.createElement('div');
       box.className = 'box';
       document.body.append(box);
+      // Bao nhiêu phe cũng chia đều bề ngang; nhiều phe thì con vật nhỏ lại.
       const n = content.phe.length;
       const gap = W / n;
+      const size = Math.min(280, gap * 0.98);
+      const k = size / 280;
       for (const [i, p] of content.phe.entries()) {
         const x = gap * (i + 0.5);
         ctx.beginPath();
-        ctx.ellipse(x, 488, 100, 24, 0, 0, Math.PI * 2);
+        ctx.ellipse(x, 530 - 42 * k, 100 * k, 24 * k, 0, 0, Math.PI * 2);
         ctx.fillStyle = p.color + '66';
         ctx.fill();
-        const ok = await mount(box, p.model);
+        const ok = p.model ? await mount(box, p.model) : false;
         if (ok) {
           await new Promise((r) => setTimeout(r, 150));
-          snapshot(320, (gl) => ctx.drawImage(gl, x - 140, 250, 280, 280));
+          snapshot(320, (gl) => ctx.drawImage(gl, x - size / 2, 530 - size, size, size));
         } else {
-          ctx.font = `150px ${FONT}`;
-          ctx.fillText(p.emoji, x, 470);
+          ctx.fillStyle = '#000'; // emoji phải vẽ bằng màu đặc, không lấy màu mờ của vệt bóng
+          ctx.font = `${Math.round(150 * k)}px ${FONT}`;
+          ctx.fillText(p.emoji, x, 530 - 60 * k);
         }
         ctx.fillStyle = '#2B2118';
-        ctx.font = `800 32px ${FONT}`;
-        ctx.fillText(p.name, x, 600);
+        ctx.font = `800 ${Math.round(Math.min(32, gap * 0.15))}px ${FONT}`;
+        ctx.fillText(p.name, x, 590);
       }
       unmount();
       box.remove();

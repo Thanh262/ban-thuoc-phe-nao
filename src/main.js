@@ -1,5 +1,5 @@
 import './style.css';
-import { score, validateContent } from './quiz.js';
+import { score, validateContent, playSeconds } from './quiz.js';
 import { loadHistory, saveResult } from './storage.js';
 import { tap, reveal } from './feedback.js';
 import { mount, unmount, preload } from './stage3d.js';
@@ -62,7 +62,7 @@ function renderStart() {
      </div>
      <h1 class="visually-hidden" tabindex="-1">Bạn thuộc phe nào?</h1>
      <button class="btn primary big" data-action="start">Bạn thuộc phe nào?</button>
-     <p class="sub">6 câu · khoảng 30 giây · không cần đăng ký</p>
+     <p class="sub">${content.questions.length} câu · khoảng ${playSeconds(content)} giây · không cần đăng ký</p>
      ${
        mine
          ? `<p class="chip" style="--phe:${esc(mine.color)}">Tháng này bạn là phe ${esc(mine.emoji)} ${esc(mine.name)}</p>`
