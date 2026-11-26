@@ -11,6 +11,19 @@ npm run build    # xuất ra dist/, đẩy thư mục này lên Cloudflare Pages
 npm run check    # kiểm tra file nội dung + xem các phe có ra đều không
 ```
 
+## Đưa lên mạng
+
+Trang chạy ở https://thanh262.github.io/ban-thuoc-phe-nao/ (GitHub Pages, nhánh `gh-pages`).
+
+```
+npm run deploy   # kiểm tra nội dung → build → đẩy dist/ lên nhánh gh-pages
+```
+
+Khoảng 1 phút sau là trang cập nhật. Nhớ commit + push `main` để giữ mã nguồn.
+Sau khi đổi nội dung tháng, chạy `npm run og` (khi `npm run dev` đang chạy) để làm lại ảnh xem trước link.
+
+Danh sách thử trên điện thoại: [KIEM-TRA-DIEN-THOAI.md](KIEM-TRA-DIEN-THOAI.md).
+
 ## Đổi chủ đề mỗi tháng
 
 Chỉ sửa `public/content/current.json`, không sửa code:

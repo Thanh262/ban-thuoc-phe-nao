@@ -29,8 +29,9 @@ const name = read('git config user.name');
 const email = read('git config user.email');
 const inDist = { cwd: 'dist' };
 run('git init -q -b gh-pages', inDist);
-run(`git -c user.name="${name}" -c user.email="${email}" add -A`, inDist);
-run(`git -c user.name="${name}" -c user.email="${email}" commit -q -m "Deploy ${sha}"`, inDist);
+const g = `git -c core.autocrlf=false -c user.name="${name}" -c user.email="${email}"`;
+run(`${g} add -A`, inDist);
+run(`${g} commit -q -m "Deploy ${sha}"`, inDist);
 run(`git push -q -f ${remote} gh-pages`, inDist);
 rmSync('dist/.git', { recursive: true, force: true });
 
