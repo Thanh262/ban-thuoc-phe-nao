@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Ảnh xem trước link (og.png)</title>
+    <style>
+      html, body { margin: 0; background: #fff6ec; }
+      canvas { display: block; }
+      .box { position: fixed; left: -400px; top: 0; width: 250px; height: 250px; }
+    </style>
+  </head>
+  <body>
+    <!-- Trang dành cho người làm app: vẽ ảnh 1200×630 hiện khi dán link vào Zalo/Messenger.
+         Tạo file: npm run og (cần npm run dev đang chạy). -->
+    <script type="module">
+      import { mount, unmount, snapshot } from './src/stage3d.js';
+
+      const W = 1200, H = 630;
+      const FONT = 'system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif';
+      const content = await (await fetch('content/current.json')).json();
+      const canvas = document.createElement('canvas');
+      canvas.width = W;
+      canvas.height = H;
+      const ctx = canvas.getContext('2d');
+
+      const bg = ctx.createLinearGradient(0, 0, 0, H);
+      bg.addColorStop(0, '#FFF6EC');
+      bg.addColorStop(1, '#FFDCC2');
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, W, H);
+
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#2B2118';
+      ctx.font = `800 86px ${FONT}`;
+      ctx.fillText('Bạn thuộc phe nào?', W / 2, 130);
+      ctx.fillStyle = '#7A6A5C';
+      ctx.font = `600 34px ${FONT}`;
+      ctx.fillText('6 câu · 30 giây · gửi thẻ cho hội bạn', W / 2, 188);
+
+      const box = document.createElement('div');
+      box.className = 'box';
+      document.body.append(box);
+      const n = content.phe.length;
+      const gap = W / n;
+      for (const [i, p] of content.phe.entries()) {
+        const x = gap * (i + 0.5);
+        ctx.beginPath();
+        ctx.ellipse(x, 488, 100, 24, 0, 0, Math.PI * 2);
+        ctx.fillStyle = p.color + '66';
+        ctx.fill();
+        const ok = await mount(box, p.model);
+        if (ok) {
+          await new Promise((r) => setTimeout(r, 150));
+          snapshot(320, (gl) => ctx.drawImage(gl, x - 140, 250, 280, 280));
+        } else {
+          ctx.font = `150px ${FONT}`;
+          ctx.fillText(p.emoji, x, 470);
+        }
+        ctx.fillStyle = '#2B2118';
+        ctx.font = `800 32px ${FONT}`;
+        ctx.fillText(p.name, x, 600);
+      }
+      unmount();
+      box.remove();
+      document.body.append(canvas);
+      document.title = 'og-ready';
+    </script>
+  </body>
+</html>

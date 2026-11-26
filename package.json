@@ -1,0 +1,21 @@
+{
+  "name": "ban-thuoc-phe-nao",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host",
+    "build": "vite build",
+    "preview": "vite preview --host",
+    "check": "node scripts/check-content.mjs",
+    "models": "node scripts/build-models.mjs",
+    "og": "node scripts/make-og.mjs",
+    "deploy": "node scripts/deploy.mjs"
+  },
+  "devDependencies": {
+    "vite": "^8.4.0"
+  },
+  "dependencies": {
+    "three": "^0.187.0"
+  }
+}

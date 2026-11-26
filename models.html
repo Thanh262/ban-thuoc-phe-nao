@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Xem mô hình 3D</title>
+    <style>
+      body { margin: 0; font-family: system-ui, sans-serif; background: #fff6ec; color: #2b2118; }
+      main { max-width: 440px; margin: 0 auto; padding: 16px; text-align: center; }
+      nav { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+      button { font: inherit; padding: 8px 14px; border-radius: 999px; border: 2px solid #eadccd; background: #fff; cursor: pointer; }
+      button[aria-pressed='true'] { border-color: #ff7a45; }
+      .view { position: relative; width: 320px; height: 320px; margin: 16px auto; }
+      .stage-canvas { width: 100%; height: 100%; display: block; touch-action: pan-y; }
+      p { color: #7a6a5c; font-size: 14px; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Xem mô hình 3D</h1>
+      <p>Trang dành cho người làm app, chỉ chạy khi <code>npm run dev</code>. Kéo ngang để xoay.</p>
+      <nav></nav>
+      <div class="view"></div>
+      <p class="info"></p>
+    </main>
+    <script type="module">
+      import { mount } from './src/stage3d.js';
+      const content = await (await fetch('content/current.json')).json();
+      const nav = document.querySelector('nav');
+      const view = document.querySelector('.view');
+      const info = document.querySelector('.info');
+      const items = [{ id: 'podium', name: 'Bục mở đầu', model: 'podium' }, ...content.phe];
+      for (const item of items) {
+        const b = document.createElement('button');
+        b.textContent = item.name;
+        b.onclick = async () => {
+          nav.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', x === b));
+          const ok = await mount(view, item.model);
+          info.textContent = ok ? item.model : 'Không hiện được 3D (xem console)';
+        };
+        nav.append(b);
+      }
+      nav.firstChild.click();
+    </script>
+  </body>
+</html>
