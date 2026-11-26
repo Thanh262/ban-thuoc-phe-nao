@@ -1,0 +1,156 @@
+{
+  "month": "2026-12",
+  "monthLabel": "Tháng 12/2026",
+  "theme": "Động vật có vú",
+  "phe": [
+    {
+      "id": "lion",
+      "model": "models/lion.glb",
+      "name": "Sư tử",
+      "emoji": "🦁",
+      "color": "#F4A940",
+      "trait": "Thủ lĩnh, thích dẫn dắt",
+      "roast": "Bạn là người chốt menu cho cả nhóm"
+    },
+    {
+      "id": "dolphin",
+      "model": "models/dolphin.glb",
+      "name": "Cá heo",
+      "emoji": "🐬",
+      "color": "#4BA3E3",
+      "trait": "Hòa đồng, nhiều bạn",
+      "roast": "Nhóm chat nào cũng có bạn"
+    },
+    {
+      "id": "cat",
+      "model": "models/cat.glb",
+      "name": "Mèo",
+      "emoji": "🐱",
+      "color": "#B48EDB",
+      "trait": "Độc lập, thích ở nhà",
+      "roast": "Hẹn 7 giờ, 6 giờ 59 hủy kèo"
+    },
+    {
+      "id": "monkey",
+      "model": "models/monkey.glb",
+      "name": "Khỉ",
+      "emoji": "🐒",
+      "color": "#E8775A",
+      "trait": "Tinh nghịch, nhiều trò",
+      "roast": "Bạn là lý do group chat không bao giờ im"
+    },
+    {
+      "id": "panda",
+      "model": "models/panda.glb",
+      "name": "Gấu trúc",
+      "emoji": "🐼",
+      "color": "#6CBF84",
+      "trait": "Chậm rãi, thích ăn và ngủ",
+      "roast": "Phương châm: ăn xong rồi tính"
+    }
+  ],
+  "questions": [
+    {
+      "text": "Cuối tuần rảnh, bạn làm gì đầu tiên?",
+      "answers": [
+        {
+          "text": "Lên kèo đi chơi cho cả nhóm",
+          "points": { "lion": 2, "cat": 1 }
+        },
+        {
+          "text": "Nằm trong chăn, ai gọi cũng không nghe",
+          "points": { "cat": 2, "lion": 1 }
+        },
+        {
+          "text": "Mở tủ lạnh xem có gì ăn",
+          "points": { "panda": 2, "cat": 1 }
+        }
+      ]
+    },
+    {
+      "text": "Nhóm bạn đi ăn, ai chốt quán?",
+      "answers": [
+        {
+          "text": "Tôi chốt, khỏi bàn",
+          "points": { "lion": 2, "monkey": 1 }
+        },
+        {
+          "text": "Ai chốt cũng được, miễn đông vui",
+          "points": { "dolphin": 2, "panda": 1 }
+        },
+        {
+          "text": "Tôi gửi 10 quán, kèm thêm 10 cái meme",
+          "points": { "monkey": 2, "panda": 1 }
+        }
+      ]
+    },
+    {
+      "text": "Nhận tin nhắn lúc 11 giờ đêm, bạn phản ứng thế nào?",
+      "answers": [
+        {
+          "text": "Rep liền, đang thức mà",
+          "points": { "dolphin": 2, "panda": 1 }
+        },
+        {
+          "text": "Seen, mai tính",
+          "points": { "cat": 2, "dolphin": 1 }
+        },
+        {
+          "text": "Đã ngủ từ 9 giờ rồi",
+          "points": { "panda": 2, "cat": 1 }
+        }
+      ]
+    },
+    {
+      "text": "Bạn mất bao lâu để đổi chủ đề trong cuộc trò chuyện?",
+      "answers": [
+        {
+          "text": "3 giây, vừa nhớ ra chuyện khác",
+          "points": { "monkey": 2, "cat": 1 }
+        },
+        {
+          "text": "Không đổi, tôi đang dẫn chuyện mà",
+          "points": { "lion": 2, "cat": 1 }
+        },
+        {
+          "text": "Chủ đề nào rồi cũng quay về đồ ăn",
+          "points": { "panda": 2, "lion": 1 }
+        }
+      ]
+    },
+    {
+      "text": "Khi stress, bạn chọn cách nào?",
+      "answers": [
+        {
+          "text": "Rủ hội bạn ra cà phê",
+          "points": { "dolphin": 2, "panda": 1 }
+        },
+        {
+          "text": "Đóng cửa, tắt máy, ở một mình",
+          "points": { "cat": 2, "dolphin": 1 }
+        },
+        {
+          "text": "Bày trò gì đó cho quên",
+          "points": { "monkey": 2, "dolphin": 1 }
+        }
+      ]
+    },
+    {
+      "text": "Siêu năng lực bạn muốn có?",
+      "answers": [
+        {
+          "text": "Nói gì cả nhóm cũng nghe theo",
+          "points": { "lion": 2, "monkey": 1 }
+        },
+        {
+          "text": "Biết hết chuyện của mọi nhóm chat",
+          "points": { "dolphin": 2, "cat": 1 }
+        },
+        {
+          "text": "Biến hình thành bất kỳ ai để chọc bạn bè",
+          "points": { "monkey": 2, "panda": 1 }
+        }
+      ]
+    }
+  ]
+}

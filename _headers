@@ -1,0 +1,11 @@
+# Dùng cho Cloudflare Pages / Netlify (GitHub Pages bỏ qua file này).
+# Nội dung tháng: luôn lấy bản mới để đổi chủ đề là thấy ngay.
+/content/*
+  Cache-Control: no-cache
+
+# File build có mã băm trong tên: lưu lâu.
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/models/*
+  Cache-Control: public, max-age=86400
